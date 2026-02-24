@@ -1,0 +1,7 @@
+#It ensures consistent dependency management.
+fastapi
+uvicorn
+pymongo
+python-jose
+passlib
+pwdlib

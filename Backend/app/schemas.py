@@ -1,0 +1,60 @@
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+from datetime import datetime
+from typing import List, Optional
+
+
+app = FastAPI()
+
+
+#  New timestamp for every task
+
+#Pydantic Models
+
+# Input model (what frontend sends)
+class TaskCreate(BaseModel):
+    taskName: str  #Frontend should only control the taskname not creation or completed or not
+    priority: Optional[str] = "low"
+
+# Output model (what backend returns)
+class ShowTask(BaseModel):
+    taskName: str
+    completed: bool = False
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+
+class TaskUpdate(BaseModel):
+    taskName: Optional[str] = None
+    completed: Optional[bool] = None
+    priority: Optional[str] = None
+
+
+class UserCreate(BaseModel):
+    name: str
+    email: str
+    password: str
+
+class ShowUser(BaseModel):
+    id: str
+    name: str
+    email: str
+    tasks: List[ShowTask] = []
+    
+class DashBoard(BaseModel):
+    totalTasks: int
+    completedTasks: int
+    pendingTasks: int
+    highPriorityTasks: int
+    tasks: list
+
+class Login(BaseModel):
+    email: str
+    password: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    email: str | None = None
+
