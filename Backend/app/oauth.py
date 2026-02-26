@@ -27,5 +27,7 @@ async def get_current_user(data: str = Depends(oauth2_scheme)):
     return schemas.ShowUser(
         id=str(user["_id"]),
         name=user["name"],
-        email=user["email"]
+        email=user["email"],
+        role=user.get("role", "user")
     )
+

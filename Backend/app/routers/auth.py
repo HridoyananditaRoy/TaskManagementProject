@@ -9,7 +9,7 @@ from ..tokenjwt import create_access_token, verify_token
 
 
 
-ACCESS_TOKEN_EXPIRE_MINUTES = 30  # or however long you want the token to last
+ACCESS_TOKEN_EXPIRE_MINUTES = 60*24  # or however long you want the token to last
 SECRET_KEY = "hjgfhsghsjgfwhf67767hjjbhfbahefv"
 ALGORITHM = "HS256"
 
@@ -51,7 +51,9 @@ async def login(request:OAuth2PasswordRequestForm = Depends()):
         # access_token is a string, we need to pass a dict to create_access_token function
         # we can pass any data we want, but we will pass the email of the user as the subject of the token
         # the subject is a standard claim in JWT, it is used to identify the user for whom the token is issued
-        data={"sub": user["email"]}, expires_delta=access_token_expires
+        data={"sub": user["email"],
+               "role": user.get("role","user"),
+               "isApproved" : user.get("isApproved", False)}, expires_delta=access_token_expires
     )
 
     return {
@@ -60,7 +62,9 @@ async def login(request:OAuth2PasswordRequestForm = Depends()):
         "user": {
             "id": str(user["_id"]),
             "name": user["name"],
-            "email": user["email"]
+            "email": user["email"],
+            "role":user.get("role","user"),
+            "isApproved": user.get("isApproved", False)
         }
     }
 

@@ -32,11 +32,15 @@ class UserCreate(BaseModel):
     name: str
     email: str
     password: str
+    # isApproved: bool=False
+    role: str="user"
 
 class ShowUser(BaseModel):
     id: str
     name: str
     email: str
+    role:str  #admin/user
+    isApproved: bool=False
     tasks: List[ShowTask] = []
     
 class DashBoard(BaseModel):
@@ -57,4 +61,6 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     email: str | None = None
+    role: str | None = None
+    isApproved: bool | None = None
 

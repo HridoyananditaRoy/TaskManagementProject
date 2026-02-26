@@ -8,7 +8,7 @@ router = APIRouter(
     tags=["Dashboard"]
 )
 
-
+# Instead of writing every call , done all in one call -> For efficiency
 @router.get("/stats", response_model=DashBoard)
 async def get_dashboard_stats(current_user=Depends(get_current_user)):
     total = await tasks_db.count_documents({

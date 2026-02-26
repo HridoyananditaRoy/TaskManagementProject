@@ -19,6 +19,7 @@ const Register = () => {
         name,
         email,
         password,
+        role:"user"
       });
 
       console.log("Registration successful:", response.data);

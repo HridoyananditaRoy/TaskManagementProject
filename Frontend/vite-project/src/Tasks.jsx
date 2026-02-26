@@ -6,6 +6,7 @@ import axiosInstance from "./axiosInstance.js"
 import "./index.css";
 import Logout from "./Logout.jsx"
 import Sidebar from "./Sidebar.jsx"
+import { useTheme } from "./ThemeContext"
 
 
 function Tasks () {
@@ -16,7 +17,7 @@ function Tasks () {
     const [search, setSearch] = useState("");
     const [priorityFilter, setPriorityFilter] = useState("all");
     const [searchByDate, setSearchByDate] = useState("");
-    const [darkMode, setDarkMode] = useState(false); //Create Theme State
+    const { darkMode} = useTheme()
 
     //  const BASE_URL = "http://127.0.0.1:8000";
 
@@ -147,9 +148,6 @@ const filteredTasks = tasks
 //includes() → checks if name contains typed text
 //toLowerCase() → makes search case-insensitive
 
-const toggleTheme = ()=>{
-  setDarkMode(prev => !prev)
-};
 
 return (
 
@@ -173,12 +171,6 @@ return (
 >              {/*Mobile → smaller padding, Tablet/Desktop → larger padding  */}
 
 <div className="flex justify-end mb-4">
-  <button
-    onClick={toggleTheme}
-    className="px-4 py-2 rounded-lg bg-gray-800 text-white hover:bg-gray-700 transition"
-  >
-    {darkMode ? "Light Mode" : "Dark Mode"}
-  </button>
 </div>
 
         {/* Heading */}

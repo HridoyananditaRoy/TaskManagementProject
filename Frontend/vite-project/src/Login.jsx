@@ -22,8 +22,14 @@ const Login = () => {
       console.log("Login successful:", response.data);
 
       setMessage("Login successful!"); // show success message
-      localStorage.setItem("token", response.data.access_token);
-      navigate("/dashboard/tasks")
+    localStorage.setItem("token", response.data.access_token);
+localStorage.setItem("user", JSON.stringify(response.data.user));
+
+if (response.data.user.role === "admin") {
+  navigate("/admin");
+} else {
+  navigate("/dashboard/tasks");
+}
       // Optional: redirect after login
       // window.location.href = "/dashboard";
 
@@ -64,7 +70,8 @@ const Login = () => {
         <button type="submit" className="login-button">
           Login
         </button>
-
+        <p>Didn't Registered Yet! 
+         <a href="/"> Register</a></p>
         {message && <p className="login-message">{message}</p>} {/* show message */}
       </form>
     </div>

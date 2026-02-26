@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axiosInstance from "./axiosInstance.js"
+import { useTheme } from "./ThemeContext"
 
 const Statistics = () => {
 
+  const { darkMode } = useTheme()
     const [stats, setStats] = useState({
   totalTasks: 0,
   completedTasks: 0,
@@ -10,6 +12,7 @@ const Statistics = () => {
   highPriorityTasks: 0,
   tasks: []
 });
+
 
 // Fetch stats
     useEffect(()=>{
@@ -47,7 +50,11 @@ const Statistics = () => {
        <p className="text-2xl" >{stats.highPriorityTasks}</p>
     </div>
     </div>
-    <div className="bg-gray-200 rounded-xl shadow flex-1 p-6 overflow-y-auto">
+    <div
+        className={`rounded-xl shadow flex-1 p-6 overflow-y-auto transition
+        ${darkMode ? "bg-gray-800 text-white" : "bg-gray-200 text-black"}
+        `}
+      >
   <h2 className="text-xl font-bold mb-4">Tasks Overview</h2>
 
   {stats.tasks.length === 0 ? (

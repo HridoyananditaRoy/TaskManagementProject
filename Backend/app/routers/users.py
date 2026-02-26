@@ -51,8 +51,14 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 async def create_user(request: UserCreate):
     # request: UserCreate is a request body parameter
     # FastAPI automatically expects the body to match the UserCreate Pydantic model:
+    user_count = await users_db.count_documents({})
+     # If no users exist → make this admin
+    role = "admin" if user_count == 0 else "user"
+
     user_dict = request.dict()
     user_dict["password"] = hash_password(request.password)
+    user_dict["role"] = role
+    user_dict["isApproved"] = True if role == "admin" else False
 
     result = await users_db.insert_one(user_dict)
 
@@ -61,6 +67,7 @@ async def create_user(request: UserCreate):
     id=str(result.inserted_id),
     name=user_dict["name"],
     email=user_dict["email"],
+    role=role,
     tasks=[]
 )
 
@@ -88,6 +95,7 @@ async def get_users():
              id=str(user["_id"]),   # if using MongoDB ObjectId
             name=user["name"],
             email=user["email"],
+            role=user.get("role", "user"),
             tasks=user_tasks
         ))
 
