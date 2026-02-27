@@ -6,7 +6,8 @@ const Header = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="flex justify-end items-center p-4 rounded-lg relative">
+    <div className="flex justify-between bg-gray-50 shadow-lg items-center p-4 rounded-lg relative">
+<p className="text-2xl font-bold">Admin Dashboard</p>
 
       {/* <h3 className="text-xl font-bold">
         Task Management App
@@ -14,19 +15,19 @@ const Header = () => {
 
       {/* Profile Section */}
       <div className="relative">
-
+        
         {/* Button */}
         <button
           onClick={() => setOpen(!open)}
-          className="flex gap-3 bg-gray-200 border-2 px-6 py-4 rounded-lg shadow"
+          className="flex gap-3 bg-gray-100 border-2 px-6 py-4 rounded-lg shadow"
         >
-          <FaUser className="text-2xl" /> {user.name || "Guest"} ▼
+          <FaUser className="text-xl" /> {user.name || "Guest"} ▼
         </button>
 
         {/* Dropdown */}
         {open && (
-          <div className="absolute text-2xl right-0 mt-2 bg-white border rounded-lg shadow w-40">
-            <p className="px-4 py-2 text-sm border-b">
+          <div className="absolute text-xl right-0 mt-2 bg-white border rounded-lg shadow w-48">
+            <p className="px-2 py-2 text-xl border-b">
               {user.email || "No Email"}
             </p>
 

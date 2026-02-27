@@ -5,14 +5,33 @@ import Tasks from "./Tasks";
 import Statistics from "./Statistics";
 import ProtectedRoute from "./ProtectedRoute";
 import DashBoard from "./DashBoard.jsx";
+import Projects from "./Projects.jsx";
 import AdminDashboard from "./AdminDashboard.jsx";
+import AdminTasks from "./AdminTasks.jsx";
+import { ThemeContext } from "./ThemeContext";
+import { useState, useEffect } from "react";
 
 function App() {
+
+  const [darkMode, setDarkMode] = useState(false);
+
+  const toggleTheme = () => {
+    setDarkMode(prev => !prev);
+  };
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [darkMode]);
  return (
     // If we want to keep sidebar same but main content , tasks chnages
     //use outlet
 
-    <Router>
+    <ThemeContext.Provider value={{darkMode, toggleTheme}}>
+<Router>
       <Routes>
         <Route path="/" element={<Register />} />
         <Route path="/login" element={<Login />} />
@@ -22,16 +41,22 @@ function App() {
   <Route path="/dashboard" element={<DashBoard />}>
     <Route index element={<Statistics />} />
     <Route path="tasks" element={<Tasks />} />
+    <Route path="projects" element={<Projects />} />
   </Route>
 </Route>
 
 <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-  <Route path="/admin/view" element={<AdminDashboard />} />
-  <Route path="/admin" element={<AdminDashboard />} />
+  <Route path="/admin" element={<AdminDashboard />}>
+  <Route index element={<Statistics />} />
+    <Route path="tasks" element={<AdminTasks />} />
+    <Route path="projects" element={<Projects />} />
+  </Route>
 </Route>
 
       </Routes>
     </Router>
+
+    </ThemeContext.Provider>
   );
 }
 

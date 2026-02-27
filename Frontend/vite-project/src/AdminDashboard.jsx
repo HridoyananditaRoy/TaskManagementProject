@@ -3,12 +3,14 @@ import axiosInstance from "./axiosInstance.js"
 import Sidebar from "./Sidebar.jsx"
 import {Outlet} from "react-router-dom"
 import Header from "./Header.jsx"
+import { useTheme } from "./ThemeContext";
 
 
 const AdminDashboard = () => {
 
     const [users, setUsers] = useState([])
-    
+    const [isOpen, setIsOpen] = useState(false);
+    const {darkMode, toggleTheme} = useTheme()
 
 
     const fetchUsers = async ()=>{
@@ -39,15 +41,17 @@ const AdminDashboard = () => {
 
   return (
      <div className="flex h-screen overflow-hidden">
-      <Sidebar />
+      <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
 
         {/* Main Content */}
       <div className="flex-1 p-6 overflow-y-auto">
+         <button
+            onClick={toggleTheme}
+            className="px-4 py-2 rounded-lg bg-gray-800 text-white"
+          >
+            {darkMode ? "Light Mode" : "Dark Mode"}
+          </button>
         <Header />
-
-        <h2 className="text-2xl font-bold mt-4">
-          Admin Dashboard
-        </h2>
 
         {users.map((user) => (
         <div 

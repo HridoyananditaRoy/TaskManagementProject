@@ -28,6 +28,7 @@ async def get_current_user(data: str = Depends(oauth2_scheme)):
         id=str(user["_id"]),
         name=user["name"],
         email=user["email"],
-        role=user.get("role", "user")
+        role=user.get("role", "user"),
+        isApproved=user.get("isApproved", False)
     )
 

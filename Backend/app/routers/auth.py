@@ -10,7 +10,7 @@ from ..tokenjwt import create_access_token, verify_token
 
 
 ACCESS_TOKEN_EXPIRE_MINUTES = 60*24  # or however long you want the token to last
-SECRET_KEY = "hjgfhsghsjgfwhf67767hjjbhfbahefv"
+SECRET_KEY = "hjgfhsghsjgfwhf67767hjjbhfbahefvhbhbhjb5675675kjnhlihlijhlhj"
 ALGORITHM = "HS256"
 
 

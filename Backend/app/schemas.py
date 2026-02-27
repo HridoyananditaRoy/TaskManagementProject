@@ -64,3 +64,21 @@ class TokenData(BaseModel):
     role: str | None = None
     isApproved: bool | None = None
 
+class ProjectCreate(BaseModel):
+    title:str
+    priority: Optional[str] = "low"
+
+
+# Output model (what backend returns)
+class ShowProject(BaseModel):
+    id: str
+    title: str
+    priority: str
+    completed: bool = False
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+    owner_id: str
+
+class ProjectUpdate(BaseModel):
+    title: Optional[str] = None
+    completed: Optional[bool] = None
+    priority: Optional[str] = None

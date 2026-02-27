@@ -9,3 +9,4 @@ db = client.task_management
 
 tasks_db = db.tasks_db
 users_db= db.users_db
+projects_db = db.projects_db

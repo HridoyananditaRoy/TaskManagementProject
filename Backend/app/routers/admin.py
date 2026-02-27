@@ -1,7 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from ..middleware.admin import admin_required
-from ..db import users_db,tasks_db
+from ..db import users_db,tasks_db, projects_db
 from bson import ObjectId
+from ..oauth import get_current_user
+from ..schemas import ShowUser
+
 
 router = APIRouter(
     prefix="/admin",
@@ -33,3 +36,13 @@ async def view_users(user_id:str , current_user = Depends(admin_required)):
             status_code=404, detail="User not Found"
         )
     return {"message": "User approved successfully"}
+
+@router.get("/tasks")
+async def get_all_tasks(current_user = Depends(admin_required)):
+
+    tasks = await tasks_db.find().to_list(None)
+
+    for task in tasks:
+        task["_id"] = str(task["_id"])
+
+    return tasks
