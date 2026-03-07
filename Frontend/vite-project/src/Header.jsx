@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FaUser } from "react-icons/fa";
 
+
 const Header = () => {
   const user = JSON.parse(localStorage.getItem("user")) || {};
   const [open, setOpen] = useState(false);
@@ -8,6 +9,7 @@ const Header = () => {
   return (
     <div className="flex justify-between bg-gray-50 shadow-lg items-center p-4 rounded-lg relative">
 <p className="text-2xl font-bold">Admin Dashboard</p>
+
 
       {/* <h3 className="text-xl font-bold">
         Task Management App

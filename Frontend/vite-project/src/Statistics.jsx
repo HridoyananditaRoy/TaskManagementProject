@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axiosInstance from "./axiosInstance.js"
-import { useTheme } from "./ThemeContext"
+import { useTheme } from "./ThemeContext.jsx"
 import {PieChart, Pie, Cell, Tooltip, Legend} from "recharts"
 
 const Statistics = () => {
@@ -99,7 +99,7 @@ const data = [
           className="p-4 border rounded-lg flex justify-between items-center"
         >
           <div>
-            <p className="font-semibold">{task.taskName}</p>
+            <p className="font-semibold">{task.taskName || task.title}</p>
             <p className="text-sm text-black">
               {task.completed ? " Completed ✔" : "Pending..."}
             </p>

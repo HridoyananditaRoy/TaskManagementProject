@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import axiosInstance from "./axiosInstance.js";
-import { useTheme } from "./ThemeContext"
+import { useTheme } from "./ThemeContext.jsx"
 import { useNavigate } from "react-router-dom";
 
 const Projects = () => {
@@ -10,6 +10,7 @@ const Projects = () => {
   const [searchByDate, setSearchByDate] = useState("");
    const { darkMode} = useTheme()
    const navigate = useNavigate();
+   const user = JSON.parse(localStorage.getItem("user"));
 
   useEffect(() => {
     fetchProjects();
@@ -24,23 +25,23 @@ const Projects = () => {
     }
   };
 
-  // 🔥 Add Project
-  // const projectsAdd = async () => {
-  //   if (inputValue.trim() === "") return;
+ {/* Add Project */
+  const projectsAdd = async () => {
+    if (inputValue.trim() === "") return;
 
-  //   try {
-  //     const res = await axiosInstance.post("/projects/", {
-  //       title: inputValue,
-  //       priority: priority,
-  //     });
+    try {
+      const res = await axiosInstance.post("/projects/", {
+        title: inputValue,
+        priority: priority,
+      });
 
-  //     setProjects((prev) => [...prev, res.data]);
-  //     setInputValue("");
-  //     setPriority("Low");
-  //   } catch (err) {
-  //     console.error(err.response?.data || err.message);
-  //   }
-  // };
+      setProjects((prev) => [...prev, res.data]);
+      setInputValue("");
+      setPriority("Low");
+    } catch (err) {
+      console.error(err.response?.data || err.message);
+    }
+  };
 
   const removeProject = async (id) => {
   try {
@@ -56,7 +57,7 @@ const updateProject = async (project) => {
   if (!newTitle || newTitle.trim() === "") return;
 
   try {
-    await axiosInstance.patch(`/projects/${project.id}`, {
+    await axiosInstance.patch(`/projects/${project.id}/`, {
       title: newTitle,
     });
 
@@ -101,12 +102,11 @@ const updateProject = async (project) => {
 }`}
 >     
 
-      {/* <h2 className="text-2xl font-bold mb-6">My Projects</h2>
+      <h2 className="text-2xl font-bold mb-6">My Projects</h2>
 
-      //  Add Project Section 
-      <div className="flex flex-wrap gap-3 mb-6">
-
-        <input
+       
+  <div className="flex flex-wrap gap-3 mb-6">
+     <input
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
@@ -129,8 +129,8 @@ const updateProject = async (project) => {
           className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
         >
           Add
-        </button> */}
-  <div className="flex flex-wrap gap-3 mb-6">
+        </button> 
+
         {/* Date Filter */}
         <input
           type="date"
@@ -160,14 +160,16 @@ const updateProject = async (project) => {
              {/* Buttons */}
     <div className="flex gap-2 shrink-0">
       <button
-        onClick={() => updateProject(project)}
+        onClick={(e) => { e.stopPropagation();
+           updateProject(project); 
+          }}
         className="px-4 py-2 text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition"
       >
         Edit
       </button>
 
       <button
-        onClick={() => removeProject(project.id)}
+        onClick={(e) => { e.stopPropagation(); removeProject(project.id); }}
         className="px-4 py-2 text-sm font-medium bg-red-500 hover:bg-red-600 text-white rounded-lg transition"
       >
         Delete
@@ -180,8 +182,12 @@ const updateProject = async (project) => {
       </div>
 
       {/* Empty State */}
-      {filteredProjects.length === 0 && (
+      {filteredProjects.length === 0  || (user?.role === "user" && !user.isApproved ) && (
         <p className="mt-6 text-gray-400">No projects found.</p>
+      )}
+
+      {(user?.role === "user" && !user.isApproved ) && (
+        <p className="mt-6 text-red-500">User not approved.</p>
       )}
 
     </div>
@@ -189,5 +195,5 @@ const updateProject = async (project) => {
     </div>
   );
 };
-
+}
 export default Projects;

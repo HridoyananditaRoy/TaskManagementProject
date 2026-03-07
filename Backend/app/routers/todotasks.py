@@ -28,7 +28,7 @@ async def add_tasks(request: TaskCreate,  current_user = Depends(get_current_use
         "project_id": ObjectId(request.project_id) if request.project_id else None,
         "completed": False,
         "createdAt": datetime.utcnow(),
-        "user_id": str(current_user.id )
+        "user_id": str(current_user.id)
     }
 
     result = await tasks_db.insert_one(task)
@@ -129,8 +129,7 @@ async def update_task(
     filter_query = {
         "_id": ObjectId(id),
         "$or": [
-            {"user_id": str(current_user.id)},
-            {"userId": ObjectId(current_user.id)}
+            {"user_id": str(current_user.id)}
         ]
     }
 
@@ -150,8 +149,7 @@ async def delete_tasks(id: str,  current_user = Depends(get_current_user)):
     filter_query = {
         "_id": ObjectId(id),
         "$or": [
-            {"user_id": str(current_user.id)},
-            {"userId": ObjectId(current_user.id)}
+            {"user_id": str(current_user.id)}
         ]
     }
 

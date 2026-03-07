@@ -54,6 +54,16 @@ const [open, setOpen] = useState(false);
           </Link>
          
         </li>
+         <li>
+          <Link
+            to="/dashboard/settings"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+            Settings
+          </Link>
+        </li>
+
       </ul>
         </>
       ):(

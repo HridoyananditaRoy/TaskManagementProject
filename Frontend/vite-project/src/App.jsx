@@ -8,10 +8,11 @@ import DashBoard from "./DashBoard.jsx";
 import Projects from "./Projects.jsx";
 import AdminDashboard from "./AdminDashboard.jsx";
 import AdminTasks from "./AdminTasks.jsx";
-import { ThemeContext } from "./ThemeContext";
+import { ThemeProvider } from "./ThemeContext.jsx";
 import { useState, useEffect } from "react";
 import ProjectDetails from "./ProjectDetails"
 import ManageUsers from './ManageUsers.jsx'
+import Settings from "./Settings.jsx";
 
 function App() {
 
@@ -32,7 +33,7 @@ function App() {
     // If we want to keep sidebar same but main content , tasks chnages
     //use outlet
 
-    <ThemeContext.Provider value={{darkMode, toggleTheme}}>
+    <ThemeProvider>
 <Router>
       <Routes>
         <Route path="/" element={<Register />} />
@@ -45,6 +46,7 @@ function App() {
     <Route path="tasks" element={<Tasks />} />
     <Route path="projects" element={<Projects />} />
     <Route path="projects/:project_id" element={<ProjectDetails />} />
+    <Route path="settings" element={<Settings />} />
   </Route>
 </Route>
 
@@ -61,7 +63,7 @@ function App() {
       </Routes>
     </Router>
 
-    </ThemeContext.Provider>
+    </ThemeProvider>
   );
 }
 

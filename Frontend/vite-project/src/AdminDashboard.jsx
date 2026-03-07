@@ -2,21 +2,15 @@ import React, {useState} from 'react'
 import Sidebar from "./Sidebar.jsx"
 import {Outlet} from "react-router-dom"
 import Header from "./Header.jsx"
-import { useTheme } from "./ThemeContext";
-import {PieChart, Pie, Cell, Tooltip} from "recharts"
+import { useTheme } from "./ThemeContext.jsx";
+
 
 
 const AdminDashboard = () => {
 
     const [isOpen, setIsOpen] = useState(false);
     const {darkMode, toggleTheme} = useTheme()
-    const data = [
-  { name: "Completed", value: 400 },
-  { name: "Pending", value: 300 },
-  { name: "High Priority", value: 300 }
-];
   
-const COLORS = ["#3B82F6", "#F59E0B", "#EF4444"];
 
   return (
      <div className="flex h-screen overflow-hidden">
@@ -33,25 +27,6 @@ const COLORS = ["#3B82F6", "#F59E0B", "#EF4444"];
           </button>
         <Header />
 
-           {/* Chart */}
-        <div className="mt-6 flex justify-center">
-          <PieChart width={350} height={350}>
-            <Pie
-              data={data}
-              dataKey="value"
-              cx="50%"
-              cy="50%"
-              outerRadius={100}
-              label
-            >
-              {data.map((entry, index) => (
-                <Cell key={index} fill={COLORS[index]} />
-              ))}
-            </Pie>
-
-            <Tooltip />
-          </PieChart>
-</div>
        
   <Outlet></Outlet>
   </div>

@@ -6,7 +6,7 @@ import axiosInstance from "./axiosInstance.js"
 import "./index.css";
 import Logout from "./Logout.jsx"
 import Sidebar from "./Sidebar.jsx"
-import { useTheme } from "./ThemeContext"
+import { useTheme } from "./ThemeContext.jsx"
 
 
 function Tasks () {
@@ -126,8 +126,10 @@ const toggleCompleted = (task) => {
 const filteredTasks = tasks
   // Search filter
   .filter(task =>
-    task.taskName.toLowerCase().includes(search.toLowerCase())
-  )
+  (task.taskName || task.title || "")
+    .toLowerCase()
+    .includes(search.toLowerCase())
+)
   // Priority filter
   .filter(task =>
     priorityFilter === "all" || priorityFilter === null

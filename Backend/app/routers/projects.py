@@ -1,3 +1,5 @@
+from unittest import result
+
 from fastapi import APIRouter, Depends, HTTPException   
 from typing import List
 from fastapi import HTTPException, status
@@ -69,38 +71,36 @@ async def read_projects(current_user = Depends(get_current_user)):
 # Del _id before appending to json return
        
     return project_list
-  
-# @router.get("/projects/{project_id}")
-# async def get_project(project_id: str, current_user = Depends(get_current_user)):
-
-#     try:
-#         project = await projects_db.find_one({
-#             "_id": ObjectId(project_id)
-#         })
-#     except:
-#         raise HTTPException(status_code=400, detail="Invalid ID")
-
-#     if not project:
-#         raise HTTPException(status_code=404, detail="Project Not Found")
-
-#     project["id"] = str(project["_id"])
-#     return project
 
 
-# @router.get("/projects/{project_id}/tasks")
-# async def get_project_tasks(project_id: str, current_user = Depends(get_current_user)):
+@router.get("/projects/{project_id}/tasks/")
+async def get_project_tasks(project_id: str, current_user = Depends(get_current_user)):
+    tasks = await tasks_db.find({
+    "project_id": {"$exists": True, "$eq": ObjectId(project_id)}
+}).to_list(None)
 
-#     tasks = await tasks_db.find(
-#         {"project_id": ObjectId(project_id)}
-#     ).to_list(None)
+    result = []
 
-#     for task in tasks:
-#         task["id"] = str(task["_id"])
-#         task["project_id"] = str(task["project_id"])
-#         task["userId"] = str(task["userId"])
-#         del task["_id"]
+    for task in tasks:
+        task["id"] = str(task["_id"])
 
-#     return tasks
+        if "project_id" in task and task["project_id"]:
+            task["project_id"] = str(task["project_id"])
+
+        if "user_id" in task:
+            task["user_id"] = str(task["user_id"])
+
+        if "userId" in task:
+            task["user_id"] = str(task["userId"])
+
+        if "title" not in task and "taskName" in task:
+            task["title"] = task["taskName"]
+
+        del task["_id"]
+
+        result.append(task)
+
+    return jsonable_encoder(result, custom_encoder={ObjectId: str})
 
 @router.post("/projects/{project_id}/tasks")
 async def add_task_to_project(
@@ -125,7 +125,7 @@ async def add_task_to_project(
         raise HTTPException(status_code=404, detail="Project Not Found")
 
     task = {
-        "title": request.title,
+        "taskName": request.title,
         "priority": request.priority,
         "completed": False,
         "user_id": str(current_user.id),
@@ -137,7 +137,7 @@ async def add_task_to_project(
 
     return {
         "id": str(result.inserted_id),
-        "title": task["title"],
+        "taskName": task["taskName"],
         "priority": task["priority"],
         "completed": task["completed"],
         "createdAt": task["createdAt"],
@@ -178,6 +178,7 @@ async def get_project_with_tasks(
     }):
 
         task["id"] = str(task["_id"])
+        task["project_id"] = str(task["project_id"])
         del task["_id"]
         tasks.append(task)
 

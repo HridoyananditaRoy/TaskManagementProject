@@ -43,6 +43,10 @@ class ShowUser(BaseModel):
     role:str  #admin/user
     isApproved: bool=False
     tasks: List[ShowTask] = []
+
+class UserUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[str] = None
     
 class DashBoard(BaseModel):
     totalTasks: int

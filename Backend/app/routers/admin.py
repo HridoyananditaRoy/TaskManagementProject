@@ -38,6 +38,7 @@ async def view_users(user_id:str , current_user = Depends(admin_required)):
         )
     return {"message": "User approved successfully"}
 
+
 @router.get("/tasks")
 async def get_all_tasks(current_user = Depends(admin_required)):
 
@@ -51,3 +52,12 @@ async def get_all_tasks(current_user = Depends(admin_required)):
         tasks,
         custom_encoder={ObjectId: str}
     )
+
+@router.delete("/delete/{id}")
+async def delete_tasks(id: str,  current_user = Depends(admin_required)):
+    result = await tasks_db.find_one_and_delete({"_id": ObjectId(id)})
+
+    if not result:
+        raise HTTPException(status_code=404, detail="Task not found")
+
+    return {"message": "Task deleted successfully"}

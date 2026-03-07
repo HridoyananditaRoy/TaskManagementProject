@@ -5,9 +5,8 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import Statistics from "./Statistics.jsx";
 import Sidebar from "./Sidebar.jsx";
 import Logout from "./Logout.jsx";
-import { ThemeContext } from "./ThemeContext";
 import { FaUser } from "react-icons/fa";
-import { useTheme } from "./ThemeContext";
+import { useTheme } from "./ThemeContext.jsx";
 
 const DashBoard = () => {
   const [isOpen, setIsOpen] = useState(false); //Added useState for Sidebar control

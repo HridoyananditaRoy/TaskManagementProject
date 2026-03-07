@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import axiosInstance from "./axiosInstance.js";
 import { useParams } from "react-router-dom";
+import {useTheme} from "./ThemeContext.jsx"
 
 const ProjectDetails = () => {
   
@@ -9,6 +10,7 @@ const ProjectDetails = () => {
     const [projectTasks, setProjectTasks] = useState([])
     const [priority, setPriority] = useState("low");
     const {project_id} = useParams();
+    const {darkMode} = useTheme()
     const user = JSON.parse(localStorage.getItem("user"));
     
 
@@ -25,8 +27,10 @@ const ProjectDetails = () => {
     const fetchProject = async()=>{
         try {
             const response = await axiosInstance.get(`/projects/${project_id}/`);
+            
             setProject(response.data);
-
+          
+           
         } catch (error) {
             console.log(error.response?.data || error.message);
         }
@@ -36,6 +40,7 @@ const ProjectDetails = () => {
      const fetchProjectTasks = async()=>{
         try {
             const response = await axiosInstance.get(`/projects/${project_id}/tasks/`);
+
         setProjectTasks(response.data);
 
         } catch (error) {
@@ -63,7 +68,7 @@ const ProjectDetails = () => {
   
  function removeTasks(task_id) {
   axiosInstance
-    .delete(`/projects/${project_id}/tasks/${task_id}`)
+    .delete(`/projects/${project_id}/tasks/${task_id}/`)
     .then(() => {
       setProjectTasks(prev =>
         prev.filter(task => task.id !== task_id)
@@ -95,8 +100,7 @@ const updateTaskName = (task) => {
 };
 
   return (
-    <div className="p-6">
-
+    <div className={`p-6 ${darkMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"} min-h-screen`}>
     {project &&  (
         <>
           <h2 className="text-2xl font-bold">{project.title}</h2>
@@ -105,7 +109,7 @@ const updateTaskName = (task) => {
       )}
 
       {/* Add Task */}
-    {user?.role === "user" && user?.isApproved === true && ( <div className="mt-6">
+    {(user?.role === "user" || user?.role === "admin") && ( <div className="mt-6">
         <input
           type="text"
           value={taskTitle}
@@ -135,12 +139,12 @@ const updateTaskName = (task) => {
      {(user?.role ==="admin" || user?.role ==="user") && projectTasks.length >0 && ( <div className="mt-6 space-y-3">
         {projectTasks.map((task) => (
           <div key={task.id} className="border p-3 rounded">
-            {task.title}
+           {task.title || task.taskName}
          
   
       <button
         onClick={() => updateTaskName(task)}
-        className="px-4 py-2 text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition"
+        className="ml-15 px-4 py-2 text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition"
       >
         Edit
       </button>

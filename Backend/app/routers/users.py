@@ -4,9 +4,9 @@
 # This is what allows importing code from one file into another.
 # __init__ => a collection of "Python modules"
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
-from ..schemas import UserCreate, ShowTask, ShowUser
+from ..schemas import UserCreate, ShowTask, ShowUser, UserUpdate
 from ..db import users_db, tasks_db
 from bson import ObjectId
 from passlib.context import CryptContext
@@ -100,3 +100,33 @@ async def get_users():
         ))
 
     return users
+
+@router.get("/me")
+async def get_my_profile(current_user = Depends(get_current_user)):
+    return {
+        "id": current_user.id,
+        "name": current_user.name,
+        "email": current_user.email,
+        "role": current_user.role,
+        "isApproved": current_user.isApproved
+    }
+
+@router.put("/update")
+async def update_user(
+    request: UserUpdate,  # or better create UserUpdate schema
+    current_user = Depends(get_current_user)
+):
+    update_data = {}
+
+    if request.name:
+        update_data["name"] = request.name
+
+    if request.email:
+        update_data["email"] = request.email
+
+    await users_db.update_one(
+        {"_id": ObjectId(current_user.id)},
+        {"$set": update_data}
+    )
+
+    return {"message": "Profile updated"}

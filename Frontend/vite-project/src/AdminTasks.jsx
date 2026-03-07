@@ -6,7 +6,7 @@ import axiosInstance from "./axiosInstance.js"
 import "./index.css";
 import Logout from "./Logout.jsx"
 import Sidebar from "./Sidebar.jsx"
-import { useTheme } from "./ThemeContext"
+import { useTheme } from "./ThemeContext.jsx"
 
 
 function AdminTasks () {
@@ -15,7 +15,7 @@ function AdminTasks () {
     const [search, setSearch] = useState("");
     const [priorityFilter, setPriorityFilter] = useState("all");
     const [searchByDate, setSearchByDate] = useState("");
-    const { darkMode} = useTheme()
+    const { darkMode, toggleTheme } = useTheme()
 
     //  const BASE_URL = "http://127.0.0.1:8000";
 
@@ -35,7 +35,7 @@ function AdminTasks () {
 
     function removeTasks(id) {
         // setTasks(tasks.filter((item, i)=> i!== index))
-       axiosInstance.delete(`/delete/${id}`)
+       axiosInstance.delete(`/admin/delete/${id}`)
         .then(()=> setTasks(tasks.filter((task)=> task.id!== id)))
         .catch((err) => console.error(err));
     }   
@@ -43,13 +43,13 @@ function AdminTasks () {
 
 const toggleCompleted = (task) => {
   const updatedTask = {
-    taskName: task.taskName,
+    title: task.title,
     completed: !task.completed,
   };
 
   // 1️ Update backend first
   axiosInstance
-    .patch(`/update/${task.id}`, updatedTask)
+    .patch(`/admin/tasks/update/${task.id}`, updatedTask)
     .then(() => {
       // 2️ Update local state after backend success
       setTasks(tasks.map(t =>
@@ -60,16 +60,16 @@ const toggleCompleted = (task) => {
 };
 
 const updateTaskName = (task) => {
-  const newName = prompt("Edit task name:", task.taskName);
+  const newName = prompt("Edit task name:", task.title);
   if (!newName || newName.trim() === "") return;
 
   const updatedTask = {
-    taskName: newName,
+    title: newName,
     completed: task.completed, // preserve current completed status
   };
 
   axiosInstance
-    .patch(`/update/${task.id}`, updatedTask)
+    .patch(`/admin/tasks/update/${task.id}`, updatedTask)
     .then(() => {
       setTasks(tasks.map(t =>
         t.id === task.id ? { ...t, ...updatedTask } : t
@@ -81,19 +81,19 @@ const updateTaskName = (task) => {
 const filteredTasks = tasks
   // Search filter
   .filter(task =>
-    (task.taskName || "").toLowerCase().includes(search.toLowerCase())
+    (task.title || "").toLowerCase().includes(search.toLowerCase())
   )
   // Priority filter
   .filter(task =>
     priorityFilter === "all" || priorityFilter === null
       ? true
-      : task.priority === priorityFilter
+      : task.priority.toLowerCase() === priorityFilter.toLowerCase()
   )
 
   //Date Filter
   .filter(task => {
     if(searchByDate === "") return true;
-
+    
     const taskDate = task.createdAt?.slice(0, 10);
 
   return taskDate === searchByDate;
@@ -177,7 +177,7 @@ return (
       <h3 className={`text-xl font-semibold truncate ${
         task.completed ? "line-through text-gray-400" : "text-gray-800"
       }`}>
-        {task.taskName}
+        {task.title || task.taskName}
       </h3>
 
    
