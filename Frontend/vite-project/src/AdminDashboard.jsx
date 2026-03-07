@@ -1,43 +1,22 @@
-import React, {useState, useEffect} from 'react'
-import axiosInstance from "./axiosInstance.js"
+import React, {useState} from 'react'
 import Sidebar from "./Sidebar.jsx"
 import {Outlet} from "react-router-dom"
 import Header from "./Header.jsx"
 import { useTheme } from "./ThemeContext";
+import {PieChart, Pie, Cell, Tooltip} from "recharts"
 
 
 const AdminDashboard = () => {
 
-    const [users, setUsers] = useState([])
     const [isOpen, setIsOpen] = useState(false);
     const {darkMode, toggleTheme} = useTheme()
-
-
-    const fetchUsers = async ()=>{
-        try {
-            const res = await axiosInstance.get(`/admin/view`)
-            setUsers(res.data);
-
-        } catch (error) {
-            console.log(error);
-            
-        }
-    }
-
-    
-    const approveUser = async(id)=>{
-        try {
-             await axiosInstance.put(`/admin/approve/${id}`)
-            fetchUsers(); //list refresh
-        } catch (error) {
-            console.log(error);
-        }
-    }
-
-    //This runs when component loads
-    useEffect(() => {
-  fetchUsers();
-}, []);
+    const data = [
+  { name: "Completed", value: 400 },
+  { name: "Pending", value: 300 },
+  { name: "High Priority", value: 300 }
+];
+  
+const COLORS = ["#3B82F6", "#F59E0B", "#EF4444"];
 
   return (
      <div className="flex h-screen overflow-hidden">
@@ -45,6 +24,7 @@ const AdminDashboard = () => {
 
         {/* Main Content */}
       <div className="flex-1 p-6 overflow-y-auto">
+        
          <button
             onClick={toggleTheme}
             className="px-4 py-2 rounded-lg bg-gray-800 text-white"
@@ -53,32 +33,26 @@ const AdminDashboard = () => {
           </button>
         <Header />
 
-        {users.map((user) => (
-        <div 
-        key={user._id}
-        className="border p-4 rounded-lg my-3 flex justify-between">
+           {/* Chart */}
+        <div className="mt-6 flex justify-center">
+          <PieChart width={350} height={350}>
+            <Pie
+              data={data}
+              dataKey="value"
+              cx="50%"
+              cy="50%"
+              outerRadius={100}
+              label
+            >
+              {data.map((entry, index) => (
+                <Cell key={index} fill={COLORS[index]} />
+              ))}
+            </Pie>
 
-           <div>
-              <p>{user.name}</p>
-              <p>{user.email}</p>
-              <p>
-    Status:{" "}
-    {user.isApproved ? (
-      <span className="text-green-600">Approved ✅</span>
-    ) : (
-      <span className="text-yellow-500">Pending ⏳</span>
-    )}
-  </p>
-            </div>
-
-          {!user.isApproved && (
-            <button onClick={() => approveUser(user._id)}
-             className="bg-green-500 text-white px-3 py-1 rounded">
-              Approve
-            </button>
-          )}
-    </div>
-  ))}
+            <Tooltip />
+          </PieChart>
+</div>
+       
   <Outlet></Outlet>
   </div>
   </div>

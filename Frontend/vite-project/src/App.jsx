@@ -10,6 +10,8 @@ import AdminDashboard from "./AdminDashboard.jsx";
 import AdminTasks from "./AdminTasks.jsx";
 import { ThemeContext } from "./ThemeContext";
 import { useState, useEffect } from "react";
+import ProjectDetails from "./ProjectDetails"
+import ManageUsers from './ManageUsers.jsx'
 
 function App() {
 
@@ -42,6 +44,7 @@ function App() {
     <Route index element={<Statistics />} />
     <Route path="tasks" element={<Tasks />} />
     <Route path="projects" element={<Projects />} />
+    <Route path="projects/:project_id" element={<ProjectDetails />} />
   </Route>
 </Route>
 
@@ -50,6 +53,8 @@ function App() {
   <Route index element={<Statistics />} />
     <Route path="tasks" element={<AdminTasks />} />
     <Route path="projects" element={<Projects />} />
+    <Route path="projects/:project_id" element={<ProjectDetails />} />
+    <Route path="view" element={<ManageUsers />} />
   </Route>
 </Route>
 

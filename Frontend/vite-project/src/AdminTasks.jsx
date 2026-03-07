@@ -12,8 +12,6 @@ import { useTheme } from "./ThemeContext"
 function AdminTasks () {
 
     const [tasks, setTasks] = useState([]);
-    const [inputValue, setInputValue] = useState("");
-    const [priority, setPriority] = useState("low")
     const [search, setSearch] = useState("");
     const [priorityFilter, setPriorityFilter] = useState("all");
     const [searchByDate, setSearchByDate] = useState("");
@@ -35,44 +33,6 @@ function AdminTasks () {
    },[]) //You didn’t add a dependency array ([]). Without it, 
    // this runs on every render, causing an infinite loop.
 
-    function taskAdd() {
-        if (inputValue.trim() === "") return; // avoid empty items
-
-        console.log("Priority BEFORE sending:", priority);
-        console.log("FINAL PRIORITY BEFORE API CALL:", priority);
-
-        console.log("BODY BEING SENT TO BACKEND:", {
-  taskName: inputValue,
-  priority: priority
-});
-axiosInstance.post("/add", {
-  taskName: inputValue,
-  priority: priority
-}).then((res) => {
-      // Add new task to UI instantly
-      setTasks((prev) => [...prev, res.data]);
-
-      // Clear input
-      setInputValue("");
-    })
-    .catch((err) => console.error(err));
-}
-
-        // axiosInstance.post(`/add`, {taskName: inputValue})
-        // .then((res)=>{
-        //      setTasks([...tasks, res.data]); //add task
-        //      setInputValue(""); // clear input
-        // }).catch((err)=>{
-        //     console.error(err)
-        // })
-
-       
-
-    // tasks → your current array 
-    // filter() → removes the clicked task
-//    setTasks(...) → updates React state
-
-
     function removeTasks(id) {
         // setTasks(tasks.filter((item, i)=> i!== index))
        axiosInstance.delete(`/delete/${id}`)
@@ -80,11 +40,6 @@ axiosInstance.post("/add", {
         .catch((err) => console.error(err));
     }   
 
-
-
-    function changeHandler(e) {
-        setInputValue(e.target.value)
-    }
 
 const toggleCompleted = (task) => {
   const updatedTask = {
@@ -126,7 +81,7 @@ const updateTaskName = (task) => {
 const filteredTasks = tasks
   // Search filter
   .filter(task =>
-    task.taskName.toLowerCase().includes(search.toLowerCase())
+    (task.taskName || "").toLowerCase().includes(search.toLowerCase())
   )
   // Priority filter
   .filter(task =>
@@ -175,38 +130,13 @@ return (
 
         {/* Heading */}
         <h2 className="text-3xl font-bold text-center mb-6">
-          To-Do List
+         Tasks Overview : Admin View
         </h2>
 
         <div className="flex flex-row sm:flex-row gap-3 mb-6">
 
-  {/* Task Input */}
-  <input
-    type="text"
-    value={inputValue}
-    onChange={changeHandler}
-    placeholder="Enter task..."
-    className="flex-1 px-4 py-2 w-40 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-  />
-
-  {/* Priority Dropdown */}
-  <select
-    value={priority}
-    onChange={(e) => setPriority(e.target.value)}
-    className="flex flex-col w-40 px-3 py-2 border rounded-lg bg-white text-black"
-  >
-    <option value="high">High Priority</option>
-    <option value="medium">Medium Priority</option>
-    <option value="low">Low Priority</option>
-  </select>
-
-  {/* Add Button */}
-  <button
-    onClick={taskAdd}
-    className="bg-blue-500 align-center w-28 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition"
-  >
-    Add
-  </button>
+ 
+  
 
 </div>
 
@@ -287,16 +217,6 @@ return (
   {/* Bottom Row */}
   <div className="flex items-center justify-between text-sm text-gray-500">
 
-    {/* Completed */}
-    <label className="flex items-center gap-2 cursor-pointer">
-      <input
-        type="checkbox"
-        checked={task.completed}
-        onChange={() => toggleCompleted(task)}
-        className="w-4 h-4 accent-green-500"
-      />
-      Completed
-    </label>
 
     {/* Date */}
     <span>

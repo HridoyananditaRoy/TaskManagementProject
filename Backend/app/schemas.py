@@ -15,6 +15,7 @@ app = FastAPI()
 class TaskCreate(BaseModel):
     taskName: str  #Frontend should only control the taskname not creation or completed or not
     priority: Optional[str] = "low"
+    project_id : Optional[str] = None
 
 # Output model (what backend returns)
 class ShowTask(BaseModel):
@@ -65,6 +66,7 @@ class TokenData(BaseModel):
     isApproved: bool | None = None
 
 class ProjectCreate(BaseModel):
+    # project_id: str => we shouldnt sent it from frontend as Mongodb already generates an _id
     title:str
     priority: Optional[str] = "low"
 
@@ -82,3 +84,8 @@ class ProjectUpdate(BaseModel):
     title: Optional[str] = None
     completed: Optional[bool] = None
     priority: Optional[str] = None
+
+
+class ProjectTaskCreate(BaseModel):
+    title: str
+    priority: Optional[str] = "low"

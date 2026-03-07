@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axiosInstance from "./axiosInstance.js"
 import { useTheme } from "./ThemeContext"
+import {PieChart, Pie, Cell, Tooltip, Legend} from "recharts"
 
 const Statistics = () => {
 
@@ -13,6 +14,13 @@ const Statistics = () => {
   tasks: []
 });
 
+const data = [
+  { name: "Completed", value: stats.completedTasks },
+  { name: "Pending", value: stats.pendingTasks },
+  { name: "High Priority", value: stats.highPriorityTasks }
+];
+
+ const COLORS = ["#3B82F6", "#F59E0B", "#EF4444"];
 
 // Fetch stats
     useEffect(()=>{
@@ -55,6 +63,30 @@ const Statistics = () => {
         ${darkMode ? "bg-gray-800 text-white" : "bg-gray-200 text-black"}
         `}
       >
+
+
+<PieChart width={520} height={300}>
+  <Pie
+    data={data}
+    dataKey="value"
+    nameKey="name"
+    cx="50%"
+    cy="50%"
+    outerRadius={100}
+     fill="#3B82F6"  
+    label={({ name, percent }) =>
+    `${name} ${(percent * 100).toFixed(0)}%`
+  }
+  >
+     {data.map((entry, index) => (
+      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+    ))}
+  </Pie>
+
+  <Tooltip />
+  <Legend />
+</PieChart>
+
   <h2 className="text-xl font-bold mb-4">Tasks Overview</h2>
 
   {stats.tasks.length === 0 ? (

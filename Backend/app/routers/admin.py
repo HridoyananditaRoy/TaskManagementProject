@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from ..middleware.admin import admin_required
 from ..db import users_db,tasks_db, projects_db
+from fastapi.encoders import jsonable_encoder
 from bson import ObjectId
 from ..oauth import get_current_user
 from ..schemas import ShowUser
@@ -43,6 +44,10 @@ async def get_all_tasks(current_user = Depends(admin_required)):
     tasks = await tasks_db.find().to_list(None)
 
     for task in tasks:
-        task["_id"] = str(task["_id"])
-
-    return tasks
+        task["id"] = str(task["_id"])
+        del task["_id"]
+        
+    return jsonable_encoder(
+        tasks,
+        custom_encoder={ObjectId: str}
+    )

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import axiosInstance from "./axiosInstance.js";
 import { useTheme } from "./ThemeContext"
+import { useNavigate } from "react-router-dom";
 
 const Projects = () => {
   const [projects, setProjects] = useState([]);
@@ -8,6 +9,7 @@ const Projects = () => {
   const [priority, setPriority] = useState("Low");
   const [searchByDate, setSearchByDate] = useState("");
    const { darkMode} = useTheme()
+   const navigate = useNavigate();
 
   useEffect(() => {
     fetchProjects();
@@ -23,23 +25,50 @@ const Projects = () => {
   };
 
   // 🔥 Add Project
-  const projectsAdd = async () => {
-    if (inputValue.trim() === "") return;
+  // const projectsAdd = async () => {
+  //   if (inputValue.trim() === "") return;
 
-    try {
-      const res = await axiosInstance.post("/projects/", {
-        title: inputValue,
-        priority: priority,
-      });
+  //   try {
+  //     const res = await axiosInstance.post("/projects/", {
+  //       title: inputValue,
+  //       priority: priority,
+  //     });
 
-      setProjects((prev) => [...prev, res.data]);
-      setInputValue("");
-      setPriority("Low");
-    } catch (err) {
-      console.error(err.response?.data || err.message);
-    }
-  };
+  //     setProjects((prev) => [...prev, res.data]);
+  //     setInputValue("");
+  //     setPriority("Low");
+  //   } catch (err) {
+  //     console.error(err.response?.data || err.message);
+  //   }
+  // };
 
+  const removeProject = async (id) => {
+  try {
+    await axiosInstance.delete(`/projects/${id}`);
+    setProjects(prev => prev.filter(p => p.id !== id));
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+const updateProject = async (project) => {
+  const newTitle = prompt("Edit project title:", project.title);
+  if (!newTitle || newTitle.trim() === "") return;
+
+  try {
+    await axiosInstance.patch(`/projects/${project.id}`, {
+      title: newTitle,
+    });
+
+    setProjects(prev =>
+      prev.map(p =>
+        p.id === project.id ? { ...p, title: newTitle } : p
+      )
+    );
+  } catch (err) {
+    console.error(err);
+  }
+};
   // 🔥 Filter by date dynamically
   const filteredProjects = useMemo(() => {
     if (!searchByDate) return projects;
@@ -72,9 +101,9 @@ const Projects = () => {
 }`}
 >     
 
-      <h2 className="text-2xl font-bold mb-6">My Projects</h2>
+      {/* <h2 className="text-2xl font-bold mb-6">My Projects</h2>
 
-      {/* Add Project Section */}
+      //  Add Project Section 
       <div className="flex flex-wrap gap-3 mb-6">
 
         <input
@@ -100,8 +129,8 @@ const Projects = () => {
           className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
         >
           Add
-        </button>
-
+        </button> */}
+  <div className="flex flex-wrap gap-3 mb-6">
         {/* Date Filter */}
         <input
           type="date"
@@ -113,11 +142,12 @@ const Projects = () => {
 
       {/* Projects List */}
       <div className="space-y-4">
-        {filteredProjects.map((project) => (
-          <div
-            key={project.id}
-            className="p-5 rounded-xl shadow-sm border bg-white hover:shadow-md transition"
-          >
+       {filteredProjects.map((project) => (
+  <div
+    key={project.id}
+    onClick={() => navigate(`${project.id}`)}
+    className="p-5 rounded-xl shadow-sm border bg-white hover:shadow-md transition"
+  >
             <h4 className="text-lg font-semibold dark:text-gray-800">{project.title}</h4>
 
             <p className="text-sm text-gray-800 dark:text-white">
@@ -127,7 +157,25 @@ const Projects = () => {
             <p className="text-xs text-gray-400">
               Created: {new Date(project.createdAt).toLocaleDateString()}
             </p>
+             {/* Buttons */}
+    <div className="flex gap-2 shrink-0">
+      <button
+        onClick={() => updateProject(project)}
+        className="px-4 py-2 text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition"
+      >
+        Edit
+      </button>
+
+      <button
+        onClick={() => removeProject(project.id)}
+        className="px-4 py-2 text-sm font-medium bg-red-500 hover:bg-red-600 text-white rounded-lg transition"
+      >
+        Delete
+      </button>
+    </div>
           </div>
+           
+
         ))}
       </div>
 

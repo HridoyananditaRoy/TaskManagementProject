@@ -39,6 +39,12 @@ async def get_dashboard_stats(current_user=Depends(get_current_user)):
     all_tasks = []
     async for task in all_tasks_cursor:
         task["_id"] = str(task["_id"])  # convert ObjectId to string
+        if task.get("project_id"):
+            task["project_id"] = str(task["project_id"])
+
+        if task.get("userId"):
+            task["userId"] = str(task["userId"])
+
         all_tasks.append(task)
 
     return {

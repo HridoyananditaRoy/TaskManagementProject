@@ -4,7 +4,7 @@ from fastapi import HTTPException, status
 from ..schemas import TaskCreate, TaskUpdate, ShowTask
 from bson import ObjectId
 from datetime import datetime
-from ..db import tasks_db, users_db
+from ..db import tasks_db, users_db, projects_db
 from  ..oauth import get_current_user
 
 
@@ -23,8 +23,9 @@ async def add_tasks(request: TaskCreate,  current_user = Depends(get_current_use
    
     task = {
     #    Who decides completed? 👉 Frontend decides, backend only saves.
-        "taskName": request.taskName,
+        "title": request.taskName,
         "priority" : priority,
+        "project_id": ObjectId(request.project_id) if request.project_id else None,
         "completed": False,
         "createdAt": datetime.utcnow(),
         "user_id": str(current_user.id )
@@ -35,8 +36,9 @@ async def add_tasks(request: TaskCreate,  current_user = Depends(get_current_use
 
     return {
         "id": str(result.inserted_id),
-        "taskName": task["taskName"],
+        "title": task["title"],
          "priority": task["priority"],
+        "project_id": str(task["project_id"]) if task["project_id"] else None,
         # Backend does not auto-update fields unless you explicitly tell it to.
         # Now its false but it gets updated when user chnages it
         "completed": task["completed"], 
@@ -55,10 +57,11 @@ async def add_tasks(request: TaskCreate,  current_user = Depends(get_current_use
 # Fetch only logged in users usin  current_user = Depends(get_current_user)
 async def get_all_tasks( current_user = Depends(get_current_user)):
     tasks = []
-    async for task in tasks_db.find({"user_id": current_user.id}):
+    async for task in tasks_db.find({"user_id": str(current_user.id),
+                                        "project_id": None}):  # Fetch only tasks without a project
         # task.pop("_id")   # remove MongoDB ObjectId
         task["id"] = str(task["_id"])
-        del task["_id"]
+        del task["_id"] 
 
         tasks.append(task)
     return tasks
@@ -110,11 +113,11 @@ async def update_task(
     request: TaskUpdate,
     current_user = Depends(get_current_user)
 ):
-
     update_data = {}
 
     if request.taskName is not None:
-        update_data["taskName"] = request.taskName
+        # support both naming conventions: taskName and title
+        update_data["title"] = request.taskName
 
     if request.completed is not None:
         update_data["completed"] = request.completed
@@ -122,8 +125,17 @@ async def update_task(
     if request.priority is not None:
         update_data["priority"] = request.priority.lower()
 
+    # Match documents that use either `user_id` (string) or `userId` (ObjectId)
+    filter_query = {
+        "_id": ObjectId(id),
+        "$or": [
+            {"user_id": str(current_user.id)},
+            {"userId": ObjectId(current_user.id)}
+        ]
+    }
+
     result = await tasks_db.update_one(
-       {"_id": ObjectId(id), "user_id": str(current_user.id)},
+       filter_query,
         {"$set": update_data}
     )
 
@@ -134,10 +146,16 @@ async def update_task(
 
 @router.delete("/delete/{id}")
 async def delete_tasks(id: str,  current_user = Depends(get_current_user)):
-    result = await tasks_db.find_one_and_delete(
-        {"_id": ObjectId(id),
-          "user_id": str(current_user.id)
-         })
+    # Allow deletion for tasks that store user as `user_id` (string) or `userId` (ObjectId)
+    filter_query = {
+        "_id": ObjectId(id),
+        "$or": [
+            {"user_id": str(current_user.id)},
+            {"userId": ObjectId(current_user.id)}
+        ]
+    }
+
+    result = await tasks_db.find_one_and_delete(filter_query)
     if result:
          return {"message":"Task deleted successfully"}
     else:

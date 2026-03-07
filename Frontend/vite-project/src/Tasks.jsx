@@ -81,6 +81,24 @@ axiosInstance.post("/add", {
     }   
 
 
+const updateTaskName = (task) => {
+  const newName = prompt("Edit task name:", task.taskName);
+  if (!newName || newName.trim() === "") return;
+
+  const updatedTask = {
+    taskName: newName,
+    completed: task.completed, // preserve current completed status
+  };
+
+  axiosInstance
+    .patch(`/update/${task.id}`, updatedTask)
+    .then(() => {
+      setTasks(tasks.map(t =>
+        t.id === task.id ? { ...t, ...updatedTask } : t
+      ));
+    })
+    .catch(err => console.error(err));
+};
 
     function changeHandler(e) {
         setInputValue(e.target.value)
@@ -104,24 +122,6 @@ const toggleCompleted = (task) => {
     .catch(err => console.error(err));
 };
 
-const updateTaskName = (task) => {
-  const newName = prompt("Edit task name:", task.taskName);
-  if (!newName || newName.trim() === "") return;
-
-  const updatedTask = {
-    taskName: newName,
-    completed: task.completed, // preserve current completed status
-  };
-
-  axiosInstance
-    .patch(`/update/${task.id}`, updatedTask)
-    .then(() => {
-      setTasks(tasks.map(t =>
-        t.id === task.id ? { ...t, ...updatedTask } : t
-      ));
-    })
-    .catch(err => console.error(err));
-};
 
 const filteredTasks = tasks
   // Search filter
