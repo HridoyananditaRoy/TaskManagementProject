@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react'
 import axiosInstance from "./axiosInstance.js"
+import {Link} from "react-router-dom";
 
 const ManageUsers = () => {
      const [users, setUsers] = useState([])
@@ -51,11 +52,21 @@ const ManageUsers = () => {
   </p>
             </div>
 
-          {!user.isApproved && (
-            <button onClick={() => approveUser(user._id)}
-             className="bg-green-500 text-white px-3 py-1 rounded">
-              Approve
-            </button>
+          {(!user.isApproved || user.isApproved===true ) && (
+            <>
+            <Link to="/admin/approvals">
+  <button className="bg-blue-500 text-white px-3 py-1 rounded">
+    View Details
+  </button>
+</Link>
+
+<button
+  onClick={() => approveUser(user._id)}
+  className="bg-green-500 text-white px-3 py-1 rounded"
+>
+  Approve
+</button>
+            </>
           )}
     </div>
   ))}

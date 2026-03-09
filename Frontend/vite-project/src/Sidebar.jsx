@@ -20,8 +20,63 @@ const [open, setOpen] = useState(false);
    <button><Link className="bg-gray-800 text-white text-2xl rounded-xl py-3 px-3  hover:bg-gray-400" to="/admin">Admin Panel</Link></button>
       )}
 
+      {user?.role === "user" && !user.isApproved && (
+        <>
+         <ul className="space-y-5 my-4 text-xl p-3">
+        <li>
+          <Link
+            to="/dashboard"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+            Home
+          </Link>
+        </li>
 
-      {user ?.role === "user" ?(
+        <li>
+          <Link
+            to="/dashboard/tasks"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+            Tasks
+          </Link>
+        </li>
+
+        <li className="hover:text-gray-300 cursor-pointer">
+          <Link
+            to="/dashboard/projects"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+             Projects
+          </Link>
+         
+        </li>
+         <li>
+          <Link
+            to="/dashboard/settings"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+            Settings
+          </Link>
+        </li>
+         <li>
+          <Link
+            to="/dashboard/approval"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+            Approval Form
+          </Link>
+        </li>
+
+      </ul>
+        </>
+      )}
+
+      {user ?.role === "user" && user.isApproved === true  && (
         <>
         <ul className="space-y-5 my-4 text-xl p-3">
         <li>
@@ -64,9 +119,21 @@ const [open, setOpen] = useState(false);
           </Link>
         </li>
 
+         <li>
+          <Link
+            to="/dashboard/notifications"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-gray-300"
+          >
+            Get Notifications
+          </Link>
+        </li>
+
       </ul>
         </>
-      ):(
+      )}
+      
+      {user?.role === "admin" && (
         <>
        <ul className="space-y-5 my-4 text-xl p-3">
         <li>

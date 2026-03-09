@@ -8,6 +8,7 @@ import Logout from "./Logout.jsx";
 import { FaUser } from "react-icons/fa";
 import { useTheme } from "./ThemeContext.jsx";
 
+ 
 const DashBoard = () => {
   const [isOpen, setIsOpen] = useState(false); //Added useState for Sidebar control
   // Open sidebar on mobile
@@ -17,7 +18,7 @@ const DashBoard = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const [open, setOpen] = useState(false);
   const {darkMode, toggleTheme} = useTheme()
- 
+
   return (
       <div className="flex h-screen overflow-hidden ">
         {/* Mobile Overlay ://When sidebar opens on mobile:

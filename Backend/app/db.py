@@ -10,3 +10,5 @@ db = client.task_management
 tasks_db = db.tasks_db
 users_db= db.users_db
 projects_db = db.projects_db
+approvals_db = db.approvals_db
+notifications_db = db.notifications_db

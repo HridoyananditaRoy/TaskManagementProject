@@ -68,6 +68,7 @@ class TokenData(BaseModel):
     email: str | None = None
     role: str | None = None
     isApproved: bool | None = None
+    user_id: str | None = None
 
 class ProjectCreate(BaseModel):
     # project_id: str => we shouldnt sent it from frontend as Mongodb already generates an _id
@@ -93,3 +94,26 @@ class ProjectUpdate(BaseModel):
 class ProjectTaskCreate(BaseModel):
     title: str
     priority: Optional[str] = "low"
+
+
+class ApprovalForm(BaseModel):
+    name: str
+    email: str
+    role: str
+    image: Optional[str] = None
+    message: Optional[str] = None
+
+class NotificationCreate(BaseModel):
+    user_id: str
+    message: str
+    type: Optional[str] = "info"  # info, warning, error
+    read: bool = False
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+    
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str

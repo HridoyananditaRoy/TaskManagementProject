@@ -13,6 +13,11 @@ import { useState, useEffect } from "react";
 import ProjectDetails from "./ProjectDetails"
 import ManageUsers from './ManageUsers.jsx'
 import Settings from "./Settings.jsx";
+import ApprovalForm from "./ApprovalForm.jsx";
+import AdminApproval from "./AdminApproval.jsx";
+import ForgetPassword from "./ForgetPassword.jsx";
+import GetNotifications from "./GetNotifications.jsx";
+import ResetPassword from "./ResetPassword.jsx";
 
 function App() {
 
@@ -38,6 +43,9 @@ function App() {
       <Routes>
         <Route path="/" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forget-password" element={<ForgetPassword />} />
+        <Route path="/notifications" element={<GetNotifications />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         {/* <Route path="/tasks" element={<Tasks />} /> */}
 
      <Route element={<ProtectedRoute allowedRoles={["admin", "user"]} />}>
@@ -47,7 +55,13 @@ function App() {
     <Route path="projects" element={<Projects />} />
     <Route path="projects/:project_id" element={<ProjectDetails />} />
     <Route path="settings" element={<Settings />} />
+    <Route path="approval" element={<ApprovalForm />} />
+    <Route path="notifications" element={<GetNotifications />} />
   </Route>
+</Route>
+
+<Route element={<ProtectedRoute allowedRoles={["user"]} allowUnapproved={true} />}>
+  <Route path="/dashboard/approval" element={<ApprovalForm />} />
 </Route>
 
 <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
@@ -57,6 +71,7 @@ function App() {
     <Route path="projects" element={<Projects />} />
     <Route path="projects/:project_id" element={<ProjectDetails />} />
     <Route path="view" element={<ManageUsers />} />
+    <Route path="approvals" element={<AdminApproval />} />
   </Route>
 </Route>
 

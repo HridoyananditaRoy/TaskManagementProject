@@ -13,6 +13,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
     return <Navigate to="/dashboard" replace />;
   }
 
+
   return <Outlet />;
 };
 

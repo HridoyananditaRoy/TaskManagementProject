@@ -1,8 +1,10 @@
 
 # Entry Point of the app
 from fastapi import FastAPI
-from .routers import users, auth, todotasks, dashboard, admin, projects
+from .routers import users, auth, todotasks, dashboard, admin, projects, approval
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
 
 # create an instance
 
@@ -15,10 +17,14 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(approval.router)
 app.include_router(todotasks.router)
 app.include_router(projects.router)
 app.include_router(dashboard.router)
 app.include_router(admin.router)
+
+
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 
 

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Login.css";
+import ForgetPassword from "./ForgetPassword.jsx";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -110,6 +111,12 @@ if (response.data.user.role === "admin") {
             Register
           </a>
         </p>
+          <p className="text-sm text-center text-gray-600">
+             <a href="/forget-password" className="text-blue-600 font-medium hover:underline">
+            Forget Password?
+          </a>
+          </p>
+      
 
         {/* Message */}
         {message && (

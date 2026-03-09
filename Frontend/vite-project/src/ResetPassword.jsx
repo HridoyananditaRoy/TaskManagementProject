@@ -1,0 +1,99 @@
+// import React, { useState } from "react";
+// import { useSearchParams } from "react-router-dom";
+// import axiosInstance from "./axiosInstance";
+
+// const ResetPassword = () => {
+//   const [searchParams] = useSearchParams();
+//   const [newPassword, setNewPassword] = useState("");
+//   const [message, setMessage] = useState("");
+
+//   const token = searchParams.get("token"); // read token from URL
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     if (!token) {
+//       setMessage("No reset token found in URL");
+//       return;
+//     }
+//     try {
+//       const res = await axiosInstance.post("/reset-password", {
+//         token,
+//         new_password: newPassword,
+//       });
+//       setMessage(res.data.message);
+//     } catch (err) {
+//       console.error(err);
+//       setMessage(
+//         err.response?.data?.detail || "Failed to reset password. Token may be expired."
+//       );
+//     }
+//   };
+
+//   return (
+//     <div style={{ padding: "2rem" }}>
+//       <h2>Reset Password</h2>
+//       <form onSubmit={handleSubmit}>
+//         <input
+//           type="password"
+//           placeholder="Enter new password"
+//           value={newPassword}
+//           onChange={(e) => setNewPassword(e.target.value)}
+//           required
+//         />
+//         <button type="submit">Reset Password</button>
+//       </form>
+//       {message && <p>{message}</p>}
+//     </div>
+//   );
+// };
+
+// export default ResetPassword;
+
+
+
+import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import axiosInstance from "./axiosInstance";
+
+const ResetPassword = () => {
+  const [searchParams] = useSearchParams();
+  const [newPassword, setNewPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  const token = searchParams.get("token"); // token from URL
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!token) return setMessage("No reset token found");
+
+    try {
+      const res = await axiosInstance.post("/auth/reset-password", {
+        token,            // must match Pydantic model
+        new_password: newPassword
+      });
+      setMessage(res.data.message);
+    } catch (err) {
+      console.error(err);
+      setMessage(err.response?.data?.detail || "Token may be expired");
+    }
+  };
+
+  return (
+    <div style={{ padding: "2rem" }}>
+      <h2>Reset Password</h2>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="password"
+          placeholder="Enter new password"
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          required
+        />
+        <button type="submit">Reset Password</button>
+      </form>
+      {message && <p>{message}</p>}
+    </div>
+  );
+};
+
+export default ResetPassword;
