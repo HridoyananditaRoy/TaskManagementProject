@@ -38,11 +38,11 @@ async def login(request:OAuth2PasswordRequestForm = Depends()):
             detail="User not found"
         )
 
-    if not user.get("isApproved", False):
-        raise HTTPException(
-            status_code=403,
-            detail="User not approved yet"
-        )
+    # if user.get("isApproved") is False:
+    #     raise HTTPException(
+    #         status_code=403,
+    #         detail="User not approved yet"
+    #     )
 
     if not verify_password(request.password, user["password"]):
         raise HTTPException(
@@ -91,6 +91,13 @@ async def forgot_password(request: ForgotPasswordRequest):
             status_code=404,
             detail="User not found"
         )
+    
+    # Delete old password reset notifications
+    await notifications_db.delete_many({
+        "user_id": str(user["_id"]),
+        "type": "password_reset"
+    })
+
     # Generate a password reset token (for simplicity, using a random string here)
     reset_token = create_access_token(data = {"sub": user["email"], "type": "reset"}, expires_delta=timedelta(minutes=10))
     # In a real application, you would send this token to the user's email address

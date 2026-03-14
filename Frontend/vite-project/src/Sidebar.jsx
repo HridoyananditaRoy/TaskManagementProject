@@ -53,7 +53,7 @@ const [open, setOpen] = useState(false);
           </Link>
          
         </li>
-         <li>
+         {/* <li>
           <Link
             to="/dashboard/settings"
             onClick={() => setIsOpen(false)}
@@ -61,7 +61,7 @@ const [open, setOpen] = useState(false);
           >
             Settings
           </Link>
-        </li>
+        </li> */}
          <li>
           <Link
             to="/dashboard/approval"
@@ -183,9 +183,9 @@ const [open, setOpen] = useState(false);
                  <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 text-black dark:hover:bg-gray-700 dark:text-black">
                   <Link to="/admin/view">Manage Users</Link>
                  </button>
-                 <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-black">
+                 {/* <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-black">
                    Settings
-                 </button>
+                 </button> */}
                </div>
              )}
              </>

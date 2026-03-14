@@ -33,7 +33,7 @@ const GetNotifications = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Reset Password
+                  Reset Password Link 
                 </a>
               ) : (
                 n.message

@@ -127,8 +127,16 @@ if (response.data.user.role === "admin") {
 
       </form>
     </div>
-  </div>
+      
+    </div>
+  
 );
 };
 
 export default Login;
+
+
+// whats wrong why not redirecting from google login to dashboard?
+// check if token is being stored in localStorage and if navigate is being called correctly.
+//  Also check backend logs to see if google login endpoint is being hit and returning expected response.
+// All done, why error
